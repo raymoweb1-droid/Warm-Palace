@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التقارير | Warm Palace</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Cairo', sans-serif; background-color: #f3f4f6; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script>
+        async function checkUser() {
+            const { data: { session } } = await window.supabaseClient.auth.getSession();
+            if (!session) {
+                window.location.href = 'login.html';
+            }
+        }
+        checkUser();
+    </script>
+</head>
+<body class="text-gray-800 antialiased flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-slate-900 text-white flex flex-col hidden md:flex transition-all duration-300 shadow-xl z-20">
+        <div class="h-20 flex items-center justify-center border-b border-slate-800">
+            <h1 class="text-2xl font-black bg-gradient-to-l from-pink-500 to-purple-500 bg-clip-text text-transparent tracking-wider">لوحة التحكم</h1>
+        </div>
+        
+        <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+            <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl font-semibold transition-colors">
+                <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+                الرئيسية
+            </a>
+            <a href="products.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl font-semibold transition-colors">
+                <i class="fa-solid fa-box-open w-5 text-center"></i>
+                المنتجات
+            </a>
+            <a href="customers.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl font-semibold transition-colors">
+                <i class="fa-solid fa-users w-5 text-center"></i>
+                العملاء
+            </a>
+            <a href="reports.html" class="flex items-center gap-3 px-4 py-3 bg-pink-600/20 text-pink-500 rounded-xl font-bold transition-colors border border-pink-500/20">
+                <i class="fa-solid fa-chart-line w-5 text-center"></i>
+                التقارير
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-slate-800">
+            <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-red-400 hover:bg-slate-800 rounded-xl font-semibold transition-colors">
+                <i class="fa-solid fa-arrow-right-from-bracket w-5 text-center"></i>
+                تسجيل الخروج
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-screen overflow-hidden bg-gray-50/50">
+        
+        <!-- Header -->
+        <header class="h-20 glass-card px-6 flex items-center justify-between z-10 sticky top-0">
+            <h2 class="text-xl font-bold text-slate-800">التقارير والإحصائيات</h2>
+            <div class="flex gap-2">
+                <button class="px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-50 transition-colors shadow-sm">
+                    <i class="fa-solid fa-download mr-1"></i> تصدير (Excel)
+                </button>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="flex-1 overflow-auto p-6 space-y-6">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Orders by City Chart -->
+                <div class="glass-card p-6 rounded-2xl shadow-sm">
+                    <h3 class="font-bold text-slate-800 mb-6 flex items-center gap-2"><i class="fa-solid fa-map-location-dot text-pink-500"></i> توزيع الطلبات حسب المدينة</h3>
+                    <div class="relative h-64 w-full">
+                        <canvas id="cityChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Status Distribution Chart -->
+                <div class="glass-card p-6 rounded-2xl shadow-sm">
+                    <h3 class="font-bold text-slate-800 mb-6 flex items-center gap-2"><i class="fa-solid fa-chart-pie text-pink-500"></i> حالة الطلبات الحالية</h3>
+                    <div class="relative h-64 w-full flex justify-center">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Best selling products (Placeholder) -->
+            <div class="glass-card p-6 rounded-2xl shadow-sm">
+                <h3 class="font-bold text-slate-800 mb-6 flex items-center gap-2"><i class="fa-solid fa-ranking-star text-pink-500"></i> أداء المنتجات</h3>
+                <div class="space-y-4" id="productPerformance">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            Chart.defaults.font.family = "'Cairo', sans-serif";
+            Chart.defaults.color = '#64748b';
+            
+            fetchAndRenderReports();
+        });
+
+        async function fetchAndRenderReports() {
+            try {
+                const { data: orders, error } = await supabaseClient.from('orders').select('*');
+                if (error) throw error;
+
+                if(!orders || orders.length === 0) {
+                    document.getElementById('productPerformance').innerHTML = '<p class="text-center text-slate-500 py-4">لا توجد بيانات كافية لعرض التقارير</p>';
+                    return;
+                }
+
+                // City Data
+                const cityMap = {};
+                orders.forEach(o => {
+                    cityMap[o.city] = (cityMap[o.city] || 0) + 1;
+                });
+                const cityLabels = Object.keys(cityMap);
+                const cityData = Object.values(cityMap);
+
+                // Status Data
+                const statusMap = { 'جديد': 0, 'قيد المعالجة': 0, 'تم التوصيل': 0, 'ملغى': 0 };
+                orders.forEach(o => {
+                    if(statusMap[o.status] !== undefined) statusMap[o.status]++;
+                    else statusMap[o.status] = 1;
+                });
+
+                // Draw City Chart
+                new Chart(document.getElementById('cityChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: cityLabels,
+                        datasets: [{
+                            label: 'عدد الطلبات',
+                            data: cityData,
+                            backgroundColor: 'rgba(236, 72, 153, 0.8)', // pink-500
+                            borderRadius: 6,
+                            barThickness: 30
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+                            x: { grid: { display: false } }
+                        }
+                    }
+                });
+
+                // Draw Status Chart
+                new Chart(document.getElementById('statusChart'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['جديد', 'قيد المعالجة', 'تم التوصيل', 'ملغى'],
+                        datasets: [{
+                            data: [statusMap['جديد'], statusMap['قيد المعالجة'], statusMap['تم التوصيل'], statusMap['ملغى']],
+                            backgroundColor: [
+                                '#f59e0b', // amber
+                                '#3b82f6', // blue
+                                '#10b981', // emerald
+                                '#ef4444'  // red
+                            ],
+                            borderWidth: 0,
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'left', rtl: true }
+                        },
+                        cutout: '70%'
+                    }
+                });
+
+                // Product Performance (Static info for the single product but dynamic count)
+                const totalRevenue = orders.reduce((acc, curr) => acc + (Number(curr.total) || 0), 0);
+                document.getElementById('productPerformance').innerHTML = `
+                    <div class="flex items-center justify-between p-4 bg-slate-50 rounded-xl border border-gray-100">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-pink-100 text-pink-600 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-fire"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">حزام التدفئة السحري Warm Palace</h4>
+                                <p class="text-xs text-slate-500">المنتج الأكثر مبيعاً</p>
+                            </div>
+                        </div>
+                        <div class="text-left">
+                            <p class="font-black text-lg text-slate-800">${orders.length} طلب</p>
+                            <p class="text-sm font-bold text-emerald-500">${totalRevenue.toLocaleString('fr-FR')} درهم</p>
+                        </div>
+                    </div>
+                `;
+            } catch (err) {
+                console.error("Error fetching reports:", err);
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+</body>
+</html>

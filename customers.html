@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>العملاء | Warm Palace</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Cairo', sans-serif; background-color: #f3f4f6; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script>
+        async function checkUser() {
+            const { data: { session } } = await window.supabaseClient.auth.getSession();
+            if (!session) {
+                window.location.href = 'login.html';
+            }
+        }
+        checkUser();
+    </script>
+</head>
+<body class="text-gray-800 antialiased flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-slate-900 text-white flex flex-col hidden md:flex transition-all duration-300 shadow-xl z-20">
+        <div class="h-20 flex items-center justify-center border-b border-slate-800">
+            <h1 class="text-2xl font-black bg-gradient-to-l from-pink-500 to-purple-500 bg-clip-text text-transparent tracking-wider">لوحة التحكم</h1>
+        </div>
+        
+        <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+            <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl font-semibold transition-colors">
+                <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+                الرئيسية
+            </a>
+            <a href="products.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl font-semibold transition-colors">
+                <i class="fa-solid fa-box-open w-5 text-center"></i>
+                المنتجات
+            </a>
+            <a href="customers.html" class="flex items-center gap-3 px-4 py-3 bg-pink-600/20 text-pink-500 rounded-xl font-bold transition-colors border border-pink-500/20">
+                <i class="fa-solid fa-users w-5 text-center"></i>
+                العملاء
+            </a>
+            <a href="reports.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl font-semibold transition-colors">
+                <i class="fa-solid fa-chart-line w-5 text-center"></i>
+                التقارير
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-slate-800">
+            <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-red-400 hover:bg-slate-800 rounded-xl font-semibold transition-colors">
+                <i class="fa-solid fa-arrow-right-from-bracket w-5 text-center"></i>
+                تسجيل الخروج
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-screen overflow-hidden bg-gray-50/50">
+        <!-- Header -->
+        <header class="h-20 glass-card px-6 flex items-center justify-between z-10 sticky top-0">
+            <h2 class="text-xl font-bold text-slate-800">سجل العملاء</h2>
+            <div class="relative w-64">
+                <input type="text" id="searchCustomer" placeholder="بحث برقم الهاتف أو الاسم..." class="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500 bg-white text-sm">
+                <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="flex-1 overflow-auto p-6">
+            <div class="glass-card rounded-2xl overflow-hidden flex flex-col shadow-sm border border-gray-100">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50/80 text-slate-500 text-sm border-b border-gray-100">
+                                <th class="py-4 px-6 font-semibold">العميل</th>
+                                <th class="py-4 px-6 font-semibold">رقم الهاتف</th>
+                                <th class="py-4 px-6 font-semibold">المدينة</th>
+                                <th class="py-4 px-6 font-semibold text-center">إجمالي الطلبات</th>
+                                <th class="py-4 px-6 font-semibold text-center">إجمالي المدفوعات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customersTableBody" class="text-sm divide-y divide-gray-50">
+                            <!-- Injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Empty State -->
+                <div id="emptyState" class="hidden p-12 flex-col items-center justify-center text-center">
+                    <div class="w-24 h-24 bg-slate-100 rounded-full flex items-center justify-center text-slate-300 mb-4 text-4xl">
+                        <i class="fa-solid fa-users-slash"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-700 mb-2">لا يوجد عملاء</h4>
+                    <p class="text-slate-500 text-sm">بمجرد استلام طلبات جديدة، سيتم إضافة العملاء هنا.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let allOrders = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchOrders();
+            
+            document.getElementById('searchCustomer').addEventListener('input', (e) => {
+                renderCustomers(e.target.value.toLowerCase());
+            });
+        });
+
+        async function fetchOrders() {
+            const tbody = document.getElementById('customersTableBody');
+            tbody.innerHTML = '<tr><td colspan="5" class="text-center py-8"><i class="fa-solid fa-spinner fa-spin text-pink-500 text-2xl"></i> جاري تحميل بيانات العملاء...</td></tr>';
+            
+            try {
+                const { data, error } = await supabaseClient.from('orders').select('*');
+                if (error) throw error;
+                
+                allOrders = data || [];
+                renderCustomers();
+            } catch (err) {
+                console.error("Error loading customers:", err);
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center py-8 text-red-500">حدث خطأ أثناء تحميل بيانات العملاء.</td></tr>';
+            }
+        }
+
+        function renderCustomers(searchTerm = '') {
+            // Group by phone
+            const customersMap = new Map();
+            allOrders.forEach(order => {
+                if(!customersMap.has(order.phone)) {
+                    customersMap.set(order.phone, {
+                        name: order.name,
+                        phone: order.phone,
+                        city: order.city,
+                        ordersCount: 0,
+                        totalSpent: 0
+                    });
+                }
+                const c = customersMap.get(order.phone);
+                c.ordersCount++;
+                c.totalSpent += (Number(order.total) || 0);
+            });
+
+            let customers = Array.from(customersMap.values());
+            
+            if (searchTerm) {
+                customers = customers.filter(c => 
+                    (c.name && c.name.toLowerCase().includes(searchTerm)) || 
+                    (c.phone && c.phone.includes(searchTerm))
+                );
+            }
+
+            const tbody = document.getElementById('customersTableBody');
+            const emptyState = document.getElementById('emptyState');
+
+            if(customers.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+            } else {
+                emptyState.classList.add('hidden');
+                emptyState.classList.remove('flex');
+                
+                tbody.innerHTML = customers.map(c => `
+                    <tr class="hover:bg-slate-50 transition-colors border-b border-gray-50 last:border-0 group">
+                        <td class="py-4 px-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-100 to-purple-100 text-indigo-600 flex items-center justify-center font-bold shadow-sm">
+                                    ${c.name ? c.name.charAt(0) : '?'}
+                                </div>
+                                <span class="font-bold text-slate-800">${c.name}</span>
+                            </div>
+                        </td>
+                        <td class="py-4 px-6 font-mono text-slate-600" dir="ltr">${c.phone}</td>
+                        <td class="py-4 px-6 text-slate-600"><i class="fa-solid fa-location-dot text-gray-400 ml-1"></i>${c.city}</td>
+                        <td class="py-4 px-6 text-center font-bold text-slate-700 bg-slate-50/50">${c.ordersCount}</td>
+                        <td class="py-4 px-6 text-center font-black text-pink-600">${c.totalSpent.toLocaleString('fr-FR')} درهم</td>
+                    </tr>
+                `).join('');
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+</body>
+</html>

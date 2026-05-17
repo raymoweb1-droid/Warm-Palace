@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المنتجات | Warm Palace</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f3f4f6;
+        }
+        
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script>
+        async function checkUser() {
+            const { data: { session } } = await window.supabaseClient.auth.getSession();
+            if (!session) {
+                window.location.href = 'login.html';
+            }
+        }
+        checkUser();
+    </script>
+</head>
+<body class="text-gray-800 antialiased flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-slate-900 text-white flex flex-col hidden md:flex transition-all duration-300 shadow-xl z-20 shrink-0">
+        <div class="h-20 flex items-center justify-center border-b border-slate-800">
+            <h1 class="text-2xl font-black bg-gradient-to-l from-pink-500 to-purple-500 bg-clip-text text-transparent tracking-wider">لوحة التحكم</h1>
+        </div>
+        
+        <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+            <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl font-semibold transition-colors">
+                <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+                الرئيسية
+            </a>
+            <a href="products.html" class="flex items-center gap-3 px-4 py-3 bg-pink-600/20 text-pink-500 rounded-xl font-bold transition-colors border border-pink-500/20">
+                <i class="fa-solid fa-box-open w-5 text-center"></i>
+                المنتجات
+            </a>
+            <a href="customers.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl font-semibold transition-colors">
+                <i class="fa-solid fa-users w-5 text-center"></i>
+                العملاء
+            </a>
+            <a href="reports.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl font-semibold transition-colors">
+                <i class="fa-solid fa-chart-line w-5 text-center"></i>
+                التقارير
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-slate-800">
+            <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-red-400 hover:bg-slate-800 rounded-xl font-semibold transition-colors">
+                <i class="fa-solid fa-arrow-right-from-bracket w-5 text-center"></i>
+                تسجيل الخروج
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-screen overflow-hidden bg-gray-50/50">
+        
+        <!-- Header -->
+        <header class="h-20 glass-card px-6 flex items-center justify-between z-10 sticky top-0 shrink-0">
+            <div class="flex items-center gap-4">
+                <h2 class="text-xl font-bold text-slate-800">إدارة المنتجات</h2>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <button onclick="openAddProductModal()" class="bg-pink-600 hover:bg-pink-700 text-white px-4 py-2 rounded-xl font-semibold transition-colors flex items-center gap-2 shadow-sm cursor-pointer">
+                    <i class="fa-solid fa-plus"></i>
+                    <span class="hidden sm:inline">إضافة منتج</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="flex-1 overflow-auto p-6">
+            <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Products dynamically injected via JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Product Modal -->
+    <div id="addProductModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden transform transition-all flex flex-col max-h-[90vh] border border-white/20">
+            
+            <!-- Modal Header -->
+            <div class="px-8 py-6 border-b border-gray-100 flex justify-between items-center bg-white shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-pink-50 flex items-center justify-center text-pink-600">
+                        <i class="fa-solid fa-box-open text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-black text-slate-800">إضافة منتج جديد</h3>
+                        <p class="text-xs text-slate-500 mt-1">أدخل تفاصيل المنتج ليتم عرضه في متجرك</p>
+                    </div>
+                </div>
+                <button onclick="closeAddProductModal()" class="text-gray-400 hover:text-red-500 hover:bg-red-50 transition-all w-10 h-10 flex items-center justify-center rounded-xl cursor-pointer">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Modal Body -->
+            <div class="p-8 overflow-y-auto bg-slate-50/50">
+                <form id="addProductForm" class="space-y-6">
+                    
+                    <div class="space-y-1">
+                        <label class="block text-sm font-bold text-slate-700">اسم المنتج <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <input type="text" id="prodName" required placeholder="مثال: حزام التدفئة السحري" class="w-full pl-4 pr-11 py-3.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent bg-white text-slate-800 shadow-sm transition-all placeholder:text-gray-400">
+                            <i class="fa-solid fa-tag absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="block text-sm font-bold text-slate-700">وصف موجز <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <textarea id="prodDesc" required rows="3" placeholder="اكتب وصفاً جذاباً للمنتج يقنع العميل بالشراء..." class="w-full pl-4 pr-11 py-3.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent bg-white text-slate-800 shadow-sm transition-all placeholder:text-gray-400"></textarea>
+                            <i class="fa-solid fa-align-right absolute right-4 top-4 text-gray-400"></i>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-1">
+                            <label class="block text-sm font-bold text-slate-700">السعر القديم <span class="text-gray-400 font-normal text-xs">(اختياري)</span></label>
+                            <div class="relative">
+                                <input type="number" id="prodOldPrice" placeholder="0.00" class="w-full pl-4 pr-11 py-3.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-300 bg-white text-slate-800 shadow-sm transition-all font-mono" dir="ltr">
+                                <i class="fa-solid fa-money-bill-wave absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-bold text-sm">MAD</span>
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block text-sm font-bold text-slate-700">السعر الجديد <span class="text-red-500">*</span></label>
+                            <div class="relative">
+                                <input type="number" id="prodNewPrice" required placeholder="0.00" class="w-full pl-4 pr-11 py-3.5 border border-pink-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-500 bg-pink-50/30 text-pink-700 font-bold shadow-sm transition-all font-mono" dir="ltr">
+                                <i class="fa-solid fa-tag absolute right-4 top-1/2 -translate-y-1/2 text-pink-400"></i>
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-pink-600 font-bold text-sm">MAD</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <div class="flex justify-between items-end mb-1">
+                            <label class="block text-sm font-bold text-slate-700">صور المنتج <span class="text-red-500">*</span></label>
+                            <span class="text-xs text-slate-400 font-semibold" id="imageCountText">0/5 صور</span>
+                        </div>
+                        <div class="border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center hover:border-pink-500 hover:bg-pink-50/50 transition-all relative cursor-pointer bg-white shadow-sm group" onclick="document.getElementById('prodImages').click()">
+                            <div class="w-14 h-14 bg-pink-50 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-cloud-arrow-up text-2xl text-pink-500"></i>
+                            </div>
+                            <h4 class="text-base font-bold text-slate-700 mb-1">اضغط هنا لرفع الصور</h4>
+                            <p class="text-sm text-slate-400">يمكنك رفع حتى 5 صور (PNG, JPG)</p>
+                            <input type="file" id="prodImages" accept="image/*" multiple class="hidden" onchange="handleImageSelection(event)">
+                        </div>
+                        <div id="imagePreviewsContainer" class="grid grid-cols-5 gap-3 mt-4 empty:hidden">
+                            <!-- Thumbnails will be injected here -->
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Modal Footer -->
+            <div class="p-6 border-t border-gray-100 bg-white flex justify-end gap-4 shrink-0">
+                <button onclick="closeAddProductModal()" class="px-6 py-3 rounded-xl border border-gray-200 text-slate-600 font-bold hover:bg-slate-50 hover:text-slate-900 transition-all cursor-pointer">إلغاء الأمر</button>
+                <button onclick="submitNewProduct()" class="px-8 py-3 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 text-white font-bold hover:from-pink-700 hover:to-purple-700 transition-all shadow-lg shadow-pink-500/30 flex items-center gap-2 cursor-pointer transform active:scale-95">
+                    <i class="fa-solid fa-check"></i> حفظ المنتج
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const defaultProduct = {
+            id: 'prod-warm-palace',
+            name: 'حزام التدفئة السحري Warm Palace',
+            desc: 'وداعاً لآلام الدورة الشهرية وأوجاع أسفل الظهر في 15 دقيقة فقط مع 3 مستويات حرارة ذكية ومساج خفيف.',
+            oldPrice: 399,
+            newPrice: 199,
+            image: 'file:///C:/Users/user/Desktop/COD/1.jpeg',
+            status: 'نشط',
+            visits: 1204
+        };
+
+        let allProducts = [];
+
+        async function initProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '<div class="col-span-full text-center py-12"><i class="fa-solid fa-spinner fa-spin text-pink-500 text-3xl"></i></div>';
+            
+            try {
+                const { data, error } = await supabaseClient
+                    .from('products')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+                
+                allProducts = data || [];
+                renderProducts();
+            } catch (err) {
+                console.error("Error loading products:", err);
+                grid.innerHTML = '<div class="col-span-full text-center py-12 text-red-500">حدث خطأ أثناء تحميل المنتجات.</div>';
+            }
+        }
+
+        async function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            let html = '';
+            
+            // fetch orders to calculate sales dynamically if needed, or just use sales from product
+            // we will just use prod.sales for now
+            
+            allProducts.forEach((prod) => {
+                let sales = prod.sales || 0;
+                let visits = prod.visits || 0;
+                let imageSrc = prod.images && prod.images.length > 0 ? prod.images[0] : (prod.image || '');
+
+                html += `
+                <div class="glass-card rounded-2xl overflow-hidden group hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 bg-white flex flex-col">
+                    <div class="relative h-48 bg-slate-100 overflow-hidden border-b border-gray-100 shrink-0">
+                        <img src="${imageSrc}" alt="${prod.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-3 right-3 bg-emerald-500 text-white text-xs font-bold px-2 py-1 rounded-lg shadow-sm">
+                            ${prod.status}
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg text-slate-800 leading-tight line-clamp-1" title="${prod.name}">${prod.name}</h3>
+                        </div>
+                        <p class="text-sm text-slate-500 mb-4 line-clamp-2 h-10 flex-1">${prod.description || prod.desc}</p>
+                        
+                        <div class="flex justify-between items-end mt-auto">
+                            <div>
+                                ${prod.old_price ? `<p class="text-xs text-slate-400 line-through">${prod.old_price} درهم</p>` : '<p class="text-xs text-transparent">.</p>'}
+                                <p class="text-xl font-black text-pink-600">${prod.new_price} درهم</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="deleteProduct('${prod.id}')" class="w-9 h-9 rounded-lg bg-red-50 text-red-600 hover:bg-red-600 hover:text-white flex items-center justify-center transition-colors shadow-sm cursor-pointer" title="حذف">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                                <a href="index.html" target="_blank" class="w-9 h-9 rounded-lg bg-slate-100 text-slate-600 hover:bg-pink-50 hover:text-pink-600 flex items-center justify-center transition-colors shadow-sm" title="معاينة الصفحة">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-t border-gray-100 px-5 py-3 bg-slate-50/80 flex justify-between items-center text-xs text-slate-500 font-semibold shrink-0">
+                        <span><i class="fa-solid fa-cart-shopping ml-1 text-slate-400"></i> <span class="text-slate-700">${sales}</span> مبيعة</span>
+                        <span><i class="fa-solid fa-eye ml-1 text-slate-400"></i> <span class="text-slate-700">${visits}</span> زيارة</span>
+                    </div>
+                </div>
+                `;
+            });
+
+            // Add Product Placeholder
+            html += `
+                <div onclick="openAddProductModal()" class="glass-card rounded-2xl overflow-hidden border-dashed border-2 border-slate-300 hover:border-pink-500 hover:bg-pink-50/50 group transition-all duration-300 transform hover:-translate-y-1 cursor-pointer bg-slate-50/30 flex flex-col h-full min-h-[380px]">
+                    <div class="flex-1 flex flex-col items-center justify-center p-8 text-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-pink-500/0 to-purple-500/0 group-hover:from-pink-500/5 group-hover:to-purple-500/5 transition-colors duration-500"></div>
+                        <div class="relative w-20 h-20 rounded-2xl bg-white shadow-sm border border-slate-100 group-hover:border-pink-200 group-hover:bg-pink-100 text-slate-400 group-hover:text-pink-600 flex items-center justify-center text-3xl mb-5 transition-all duration-300 group-hover:scale-110 group-hover:rotate-3">
+                            <i class="fa-solid fa-plus"></i>
+                        </div>
+                        <h3 class="relative font-black text-xl text-slate-700 group-hover:text-pink-600 mb-2 transition-colors">إضافة منتج جديد</h3>
+                        <p class="relative text-sm text-slate-500 font-semibold leading-relaxed">قم برفع الصور وتفاصيل منتجك الجديد للبدء في استقبال الطلبات فوراً</p>
+                    </div>
+                    <div class="border-t border-slate-200/60 border-dashed px-5 py-4 bg-slate-100/50 group-hover:bg-pink-100/50 flex justify-center items-center text-sm font-bold text-slate-500 group-hover:text-pink-600 transition-colors">
+                        <i class="fa-solid fa-wand-magic-sparkles ml-2"></i> اضغط هنا للبدء
+                    </div>
+                </div>
+            `;
+
+            grid.innerHTML = html;
+        }
+
+        let currentUploadedImages = [];
+
+        function openAddProductModal() {
+            document.getElementById('addProductForm').reset();
+            currentUploadedImages = [];
+            renderImagePreviews();
+            document.getElementById('addProductModal').classList.remove('hidden');
+        }
+
+        function closeAddProductModal() {
+            document.getElementById('addProductModal').classList.add('hidden');
+        }
+
+        function handleImageSelection(event) {
+            const files = Array.from(event.target.files);
+            
+            if (currentUploadedImages.length + files.length > 5) {
+                showToast('يمكنك إضافة 5 صور كحد أقصى للمنتج.', 'error');
+                return;
+            }
+
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentUploadedImages.push(e.target.result);
+                    renderImagePreviews();
+                }
+                reader.readAsDataURL(file);
+            });
+            
+            // Reset input so the same files can be selected again if needed
+            event.target.value = '';
+        }
+
+        function removeImage(index) {
+            currentUploadedImages.splice(index, 1);
+            renderImagePreviews();
+        }
+
+        function renderImagePreviews() {
+            const container = document.getElementById('imagePreviewsContainer');
+            const countText = document.getElementById('imageCountText');
+            
+            countText.innerText = `${currentUploadedImages.length}/5 صور`;
+            
+            if (currentUploadedImages.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+
+            container.innerHTML = currentUploadedImages.map((src, index) => `
+                <div class="relative aspect-square rounded-xl overflow-hidden border border-gray-200 group">
+                    <img src="${src}" class="w-full h-full object-cover">
+                    <button type="button" onclick="event.stopPropagation(); removeImage(${index})" class="absolute top-1 right-1 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
+                        <i class="fa-solid fa-xmark text-xs"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        async function submitNewProduct() {
+            const name = document.getElementById('prodName').value.trim();
+            const desc = document.getElementById('prodDesc').value.trim();
+            const oldPrice = document.getElementById('prodOldPrice').value;
+            const newPrice = document.getElementById('prodNewPrice').value;
+
+            if (!name || !desc || !newPrice || currentUploadedImages.length === 0) {
+                showToast('المرجو ملء جميع الحقول الإلزامية وإضافة صورة واحدة على الأقل.', 'error');
+                return;
+            }
+
+            const newProd = {
+                name: name,
+                description: desc,
+                old_price: oldPrice ? Number(oldPrice) : null,
+                new_price: Number(newPrice),
+                images: currentUploadedImages,
+                status: 'نشط',
+                visits: 0,
+                sales: 0
+            };
+
+            const submitBtn = document.querySelector('#addProductModal button.bg-gradient-to-r');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...';
+            submitBtn.disabled = true;
+
+            try {
+                const { error } = await supabaseClient.from('products').insert([newProd]);
+                if (error) throw error;
+                
+                closeAddProductModal();
+                initProducts();
+            } catch (err) {
+                console.error("Error saving product:", err);
+                showToast("حدث خطأ أثناء حفظ المنتج.", "error");
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+
+        async function deleteProduct(id) {
+            try {
+                const { error } = await supabaseClient.from('products').delete().eq('id', id);
+                if (error) throw error;
+                initProducts();
+            } catch (err) {
+                console.error("Error deleting product:", err);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initProducts();
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+</body>
+</html>

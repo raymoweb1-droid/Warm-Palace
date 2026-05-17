@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حزام التدفئة السحري - وداعاً لآلام الدورة الشهرية</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* لإخفاء شريط التمرير الافتراضي */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="bg-white border-b border-gray-100 py-4 text-center shadow-xs">
+        <h1 class="text-2xl md:text-3xl font-black text-pink-600 px-4 tracking-wide">Warm Palace </h1>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-8">
+
+        <section class="text-center mb-12">
+            <h2 class="text-xl md:text-3xl font-bold text-gray-900 mb-6 leading-relaxed">
+                وداعاً لآلام الدورة الشهرية وأوجاع أسفل الظهر في <span class="text-pink-600 underline">15 دقيقة
+                    فقط!</span>
+            </h2>
+
+            <div class="relative max-w-md mx-auto group">
+
+                <button id="nextBtn"
+                    class="absolute left-3 top-1/2 -translate-y-1/2 bg-white/90 text-gray-800 w-10 h-10 rounded-full shadow-lg z-20 cursor-pointer flex items-center justify-center hover:bg-pink-600 hover:text-white transition transform active:scale-90">
+                    <i class="fa-solid fa-chevron-left text-lg"></i>
+                </button>
+
+                <button id="prevBtn"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 bg-white/90 text-gray-800 w-10 h-10 rounded-full shadow-lg z-20 cursor-pointer flex items-center justify-center hover:bg-pink-600 hover:text-white transition transform active:scale-90">
+                    <i class="fa-solid fa-chevron-right text-lg"></i>
+                </button>
+
+                <div id="sliderContainer"
+                    class="bg-white p-2 rounded-2xl shadow-md aspect-square border border-gray-100 flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar">
+
+                    <div class="slide-item w-full h-full flex-shrink-0 snap-center p-1">
+                        <img src="https://codreseller.com/assets/images/frontend/product/672d3dd701ee81731018199.jpeg"
+                            alt=" Warm Palace 1" class="w-full h-full object-cover rounded-xl">
+                    </div>
+
+                    <div class="slide-item w-full h-full flex-shrink-0 snap-center p-1">
+                        <img src="https://codreseller.com/assets/images/frontend/product/672d3dd70bb4e1731018199.jpeg"
+                            alt="Warm Palace 2" class="w-full h-full object-cover rounded-xl">
+                    </div>
+
+                    <div class="slide-item w-full h-full flex-shrink-0 snap-center p-1">
+                        <img src="https://codreseller.com/assets/images/frontend/product/672d3dd71513c1731018199.jpeg"
+                            alt="Warm Palace 3" class="w-full h-full object-cover rounded-xl">
+                    </div>
+
+                    <div class="slide-item w-full h-full flex-shrink-0 snap-center p-1">
+                        <img src="https://codreseller.com/assets/images/frontend/product/672d3e43201a91731018307.jpeg"
+                            alt="Warm Palace 4" class="w-full h-full object-cover rounded-xl">
+                    </div>
+
+                    <div class="slide-item w-full h-full flex-shrink-0 snap-center p-1">
+                        <img src="https://codreseller.com/assets/images/frontend/product/672d3e43293cb1731018307.jpeg"
+                            alt="Warm Palace 5" class="w-full h-full object-cover rounded-xl">
+                    </div>
+
+                </div>
+
+                <div class="flex justify-center gap-1.5 mt-3">
+                    <span class="dot w-2.5 h-2.5 rounded-full bg-pink-600 transition-colors duration-200"></span>
+                    <span class="dot w-2.5 h-2.5 rounded-full bg-gray-300 transition-colors duration-200"></span>
+                    <span class="dot w-2.5 h-2.5 rounded-full bg-gray-300 transition-colors duration-200"></span>
+                    <span class="dot w-2.5 h-2.5 rounded-full bg-gray-300 transition-colors duration-200"></span>
+                    <span class="dot w-2.5 h-2.5 rounded-full bg-gray-300 transition-colors duration-200"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid md:grid-cols-3 gap-6 mb-12">
+            <div class="bg-white p-6 rounded-xl shadow-xs border border-gray-100 text-center">
+                <div
+                    class="w-12 h-12 bg-pink-100 text-pink-600 rounded-full flex items-center justify-center text-xl mx-auto mb-4">
+                    <i class="fa-solid fa-fire-flame-curved"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2 text-gray-900">تخفيف فوري للألم</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">3 مستويات حرارة ذكية كتغنيك على كثرة الأدوية والمسكنات
+                    الضارة.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-xs border border-gray-100 text-center">
+                <div
+                    class="w-12 h-12 bg-pink-100 text-pink-600 rounded-full flex items-center justify-center text-xl mx-auto mb-4">
+                    <i class="fa-solid fa-spa"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2 text-gray-900">تدليك واسترخاء</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">خاصية الاهتزاز والمساج الخفيف اللي كتعاون على تنشيط
+                    الدورة الدموية.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-xs border border-gray-100 text-center">
+                <div
+                    class="w-12 h-12 bg-pink-100 text-pink-600 rounded-full flex items-center justify-center text-xl mx-auto mb-4">
+                    <i class="fa-solid fa-battery-three-quarters"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2 text-gray-900">خفيف ولاسلكي</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">لبسيه تحت الحوايج فين ما كنتي: فالخدمة، القراية، أو
+                    الدار بكل أريحية.</p>
+            </div>
+        </section>
+
+        <section id="checkout"
+            class="bg-pink-50 rounded-2xl p-6 md:p-8 border-2 border-pink-200 shadow-sm max-w-xl mx-auto">
+            <div class="text-center mb-6">
+                <span
+                    class="bg-pink-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">عرض
+                    محدود اليوم فقط</span>
+                <div class="mt-4 flex justify-center items-baseline gap-2">
+                    <span class="text-3xl font-black text-pink-600">199 درهم</span>
+                    <span class="text-sm text-gray-400 line-through">399 درهم</span>
+                </div>
+                <h3 class="text-xl font-bold mt-2 text-pink-900">للطلب المرجو ملء الإستمارة أسفله</h3>
+                <p class="text-gray-600 text-sm mt-1">
+                    <i class="fa-solid fa-truck text-green-600 ml-1"></i> التوصيل فابور حتال باب الدار والدفع عند
+                    الاستلام
+                </p>
+            </div>
+
+            <form id="codForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">الاسم الكامل *</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400">
+                            <i class="fa-solid fa-user"></i>
+                        </span>
+                        <input type="text" id="fullname" required placeholder="مثال:  أمين"
+                            class="w-full p-3 pr-10 border border-gray-300 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-pink-500 text-right bg-white">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">رقم الهاتف *</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                            <i class="fa-solid fa-phone"></i>
+                        </span>
+                        <input type="tel" id="phone" required placeholder="0600000000"
+                            class="w-full p-3 pl-10 border border-gray-300 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-pink-500 text-left bg-white"
+                            dir="ltr">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">المدينة *</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </span>
+                        <input type="text" id="city" required placeholder="مثال: الدار البيضاء، تارودانت..."
+                            class="w-full p-3 pr-10 border border-gray-300 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-pink-500 text-right bg-white">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">العنوان الكامل *</label>
+                    <div class="relative flex items-center">
+                        <span
+                            class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 pointer-events-none">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                        </span>
+                        <input type="text" id="address" required placeholder="اسم الحي، رقم الدار، زنقة..."
+                            class="w-full p-3 pr-10 border border-gray-300 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-pink-500 text-right bg-white">
+                    </div>
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-green-600 hover:bg-green-700 text-white font-black py-4 px-6 rounded-xl text-xl shadow-md transition transform active:scale-95 duration-150 cursor-pointer mt-4">
+                    اضغطي هنا للطلب الآن
+                </button>
+            </form>
+
+            <!-- Success Message Container -->
+            <div id="successMessage" class="hidden flex-col items-center justify-center py-8 text-center animate-fade-in">
+                <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center text-green-500 mb-6 mx-auto shadow-sm">
+                    <i class="fa-solid fa-check text-4xl"></i>
+                </div>
+                <h3 class="text-2xl font-black text-slate-800 mb-2">تم تلقي طلبك بنجاح! 🎉</h3>
+                <p id="successText" class="text-slate-600 leading-relaxed font-semibold">
+                    <!-- Text will be injected via JS -->
+                </p>
+                <button onclick="location.reload()" class="mt-8 px-6 py-3 bg-pink-50 text-pink-600 font-bold rounded-xl hover:bg-pink-100 transition-colors">
+                    طلب منتج آخر
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center py-8 text-xs text-gray-400 border-t border-gray-100 mt-12">
+        جميع الحقوق محفوظة © 2026
+    </footer>
+
+    <script>
+        const container = document.getElementById('sliderContainer');
+        const prevBtn = document.getElementById('prevBtn'); // السهم الأيمن
+        const nextBtn = document.getElementById('nextBtn'); // السهم الأيسر
+        const slides = document.querySelectorAll('.slide-item');
+        const dots = document.querySelectorAll('.dot');
+
+        let currentIndex = 0;
+        const totalSlides = slides.length;
+
+        function updateDots(index) {
+            dots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.remove('bg-gray-300');
+                    dot.classList.add('bg-pink-600');
+                } else {
+                    dot.classList.remove('bg-pink-600');
+                    dot.classList.add('bg-gray-300');
+                }
+            });
+        }
+
+        function scrollToSlide(index) {
+            // كيديك نيشان للعنصر بلا حسابات العرض المعقدة ف الـ RTL
+            slides[index].scrollIntoView({
+                behavior: 'smooth',
+                block: 'nearest',
+                inline: 'center'
+            });
+            updateDots(index);
+        }
+
+        // بما أن الصفحة RTL: السهم الأيسر (Next) كيمشي لقدام
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            scrollToSlide(currentIndex);
+        });
+
+        // السهم الأيمن (Prev) كيرجع للوراء
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+            scrollToSlide(currentIndex);
+        });
+
+        // مراقبة السكرول باليد ف الهاتف باش النقط التوضيحية تتبع الحركة
+        container.addEventListener('scroll', () => {
+            const containerCenter = container.getBoundingClientRect().left + container.clientWidth / 2;
+            let closestIndex = 0;
+            let minDistance = Infinity;
+
+            slides.forEach((slide, index) => {
+                const slideCenter = slide.getBoundingClientRect().left + slide.clientWidth / 2;
+                const distance = Math.abs(containerCenter - slideCenter);
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    closestIndex = index;
+                }
+            });
+
+            if (closestIndex !== currentIndex) {
+                currentIndex = closestIndex;
+                updateDots(currentIndex);
+            }
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
